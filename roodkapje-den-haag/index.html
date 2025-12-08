@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roodkapje in Den Haag - Een Modern Sprookje</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+            line-height: 1.8;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px;
+            background: linear-gradient(to bottom, rgba(231, 76, 60, 0.3), transparent);
+            border-radius: 0 0 50px 50px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-size: 2.5em;
+            color: #e74c3c;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2em;
+            color: #f39c12;
+            font-style: italic;
+        }
+
+        .story-section {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .story-text {
+            font-size: 1.15em;
+            margin-bottom: 20px;
+        }
+
+        .story-text p {
+            margin-bottom: 15px;
+        }
+
+        .character-speech {
+            background: rgba(231, 76, 60, 0.2);
+            padding: 15px 20px;
+            border-radius: 15px;
+            margin: 15px 0;
+            border-left: 4px solid #e74c3c;
+        }
+
+        .character-speech.wolf {
+            background: rgba(52, 73, 94, 0.4);
+            border-left-color: #7f8c8d;
+        }
+
+        .character-speech.grandma {
+            background: rgba(155, 89, 182, 0.2);
+            border-left-color: #9b59b6;
+        }
+
+        .character-name {
+            font-weight: bold;
+            color: #f39c12;
+            margin-bottom: 5px;
+        }
+
+        .choices {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .choice-btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            border: none;
+            padding: 18px 25px;
+            border-radius: 12px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            box-shadow: 0 4px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .choice-btn:hover {
+            transform: translateX(10px);
+            box-shadow: 0 6px 20px rgba(231, 76, 60, 0.5);
+        }
+
+        .choice-btn:active {
+            transform: scale(0.98);
+        }
+
+        .location-tag {
+            display: inline-block;
+            background: #3498db;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 15px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .quiz-section {
+            background: linear-gradient(135deg, rgba(46, 204, 113, 0.2), rgba(39, 174, 96, 0.3));
+            border: 2px solid #27ae60;
+        }
+
+        .quiz-section h2 {
+            color: #2ecc71;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+        }
+
+        .question {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .question h3 {
+            color: #f1c40f;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+        }
+
+        .answer-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .answer-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 12px 20px;
+            border-radius: 10px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        .answer-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: #f39c12;
+        }
+
+        .answer-btn.correct {
+            background: rgba(46, 204, 113, 0.5);
+            border-color: #2ecc71;
+        }
+
+        .answer-btn.incorrect {
+            background: rgba(231, 76, 60, 0.5);
+            border-color: #e74c3c;
+        }
+
+        .answer-btn:disabled {
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .feedback {
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .feedback.show {
+            display: block;
+        }
+
+        .feedback.correct {
+            background: rgba(46, 204, 113, 0.3);
+            color: #2ecc71;
+        }
+
+        .feedback.incorrect {
+            background: rgba(231, 76, 60, 0.3);
+            color: #e74c3c;
+        }
+
+        .score-display {
+            text-align: center;
+            font-size: 1.5em;
+            color: #f1c40f;
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(241, 196, 15, 0.2);
+            border-radius: 15px;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #e74c3c, #f39c12);
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .continue-btn {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .continue-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(52, 152, 219, 0.5);
+        }
+
+        .restart-btn {
+            background: linear-gradient(135deg, #9b59b6, #8e44ad);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1em;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .restart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(155, 89, 182, 0.5);
+        }
+
+        .illustration {
+            text-align: center;
+            font-size: 4em;
+            margin: 20px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🧒 Roodkapje in Den Haag 🐺</h1>
+            <p class="subtitle">Een modern sprookje voor de digitale generatie</p>
+        </header>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <!-- DEEL 1: INTRO -->
+        <div class="story-section" id="part1">
+            <span class="location-tag">📍 Laakkwartier, Den Haag</span>
+            <div class="illustration">🏙️</div>
+            <div class="story-text">
+                <p>In een flatgebouw aan de Hobbemaplein woonde <strong>Rosa</strong>, een meisje van vijftien jaar met felrood geverfd haar. Iedereen noemde haar <em>"Roodkapje"</em> vanwege die opvallende kleur en de rode hoodie die ze altijd droeg.</p>
+                
+                <p>Op een grijze woensdagmiddag kreeg Rosa een appje van haar moeder:</p>
+                
+                <div class="character-speech">
+                    <div class="character-name">📱 Mama:</div>
+                    "Rosa, oma is ziek. Kun je even langs haar huis in Scheveningen fietsen? Ik heb een tas klaargezet met soep, medicijnen en haar favoriete stroopwafels. Ze woont nu alleen sinds opa is overleden, en ik maak me zorgen. ❤️"
+                </div>
+
+                <p>Rosa keek uit het raam. Het was bewolkt, maar droog. Ze had eigenlijk afgesproken met vriendinnen om naar de stad te gaan...</p>
+            </div>
+
+            <div class="choices">
+                <button class="choice-btn" onclick="goToPart(2, 'gelijk')">
+                    🚴 Natuurlijk ga ik gelijk! Oma gaat voor.
+                </button>
+                <button class="choice-btn" onclick="goToPart(2, 'later')">
+                    ⏰ Ik ga wel, maar eerst nog even chillen met mijn vrienden.
+                </button>
+            </div>
+        </div>
+
+        <!-- DEEL 2: DE REIS BEGINT -->
+        <div class="story-section hidden" id="part2">
+            <span class="location-tag">📍 Centrum Den Haag</span>
+            <div class="illustration">🚴‍♀️</div>
+            <div class="story-text" id="part2text">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+
+            <div class="choices" id="part2choices">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+        </div>
+
+        <!-- DEEL 3: ONTMOETING MET DE WOLF -->
+        <div class="story-section hidden" id="part3">
+            <span class="location-tag">📍 Haagse Bos</span>
+            <div class="illustration">🌳🐺</div>
+            <div class="story-text">
+                <p>Bij het fietspad door het Haagse Bos stopte plotseling een zwarte scooter naast Rosa. De bestuurder droeg een donkere hoodie en had een gouden ketting om zijn nek. Hij heette <strong>Wesley</strong>, maar iedereen op straat noemde hem <em>"de Wolf"</em> vanwege zijn reputatie.</p>
+
+                <div class="character-speech wolf">
+                    <div class="character-name">🐺 De Wolf (Wesley):</div>
+                    "Hé Roodkapje! Waar ga je naartoe met die volle tas? Naar je oma in Scheveningen? Ken ik, ken ik. Ik zou via de Scheveningseweg gaan als ik jou was, veel sneller dan langs het strand."
+                </div>
+
+                <p>Rosa aarzelde. Ze kende Wesley van school, voordat hij was gestopt. Hij had altijd praatjes, maar was nooit direct gemeen tegen haar geweest. Toch voelde ze dat er iets niet klopte.</p>
+
+                <div class="character-speech">
+                    <div class="character-name">🧒 Rosa (denkend):</div>
+                    <em>"Waarom wil hij weten waar ik naartoe ga? En hoe weet hij dat oma in Scheveningen woont?"</em>
+                </div>
+            </div>
+
+            <div class="choices">
+                <button class="choice-btn" onclick="goToPart(4, 'vertrouw')">
+                    🤔 "Oh, bedankt voor de tip!" - De kortste route nemen
+                </button>
+                <button class="choice-btn" onclick="goToPart(4, 'wantrouw')">
+                    😐 "Ik ken de weg wel, bedankt." - Je eigen route blijven volgen
+                </button>
+                <button class="choice-btn" onclick="goToPart(4, 'bel')">
+                    📱 Je moeder bellen over deze ontmoeting
+                </button>
+            </div>
+        </div>
+
+        <!-- DEEL 4: DE ONTWIKKELING -->
+        <div class="story-section hidden" id="part4">
+            <span class="location-tag" id="part4location">📍 Scheveningen</span>
+            <div class="illustration">🏠</div>
+            <div class="story-text" id="part4text">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+
+            <div class="choices" id="part4choices">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+        </div>
+
+        <!-- DEEL 5: BIJ OMA -->
+        <div class="story-section hidden" id="part5">
+            <span class="location-tag">📍 Oma's appartement, Scheveningen</span>
+            <div class="illustration">👵🏠</div>
+            <div class="story-text" id="part5text">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+
+            <button class="continue-btn" onclick="goToPart(6, '')">Verder naar de climax... ⏩</button>
+        </div>
+
+        <!-- DEEL 6: DE CLIMAX -->
+        <div class="story-section hidden" id="part6">
+            <span class="location-tag">📍 Oma's appartement</span>
+            <div class="illustration">😱</div>
+            <div class="story-text" id="part6text">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+
+            <button class="continue-btn" onclick="goToPart(7, '')">Het einde ontdekken... 🔍</button>
+        </div>
+
+        <!-- DEEL 7: DE ONTKNOPING -->
+        <div class="story-section hidden" id="part7">
+            <span class="location-tag">📍 Oma's appartement & Politiebureau</span>
+            <div class="illustration">🚔</div>
+            <div class="story-text" id="part7text">
+                <!-- Wordt dynamisch gevuld -->
+            </div>
+
+            <button class="continue-btn" onclick="showQuiz()">📝 Test je kennis over het verhaal!</button>
+        </div>
+
+        <!-- QUIZ SECTIE -->
+        <div class="story-section quiz-section hidden" id="quizSection">
+            <h2>📚 Begripsvragen</h2>
+            <p style="margin-bottom: 25px; opacity: 0.8;">Beantwoord de volgende vragen over het verhaal dat je net hebt gelezen.</p>
+
+            <!-- Vraag 1 -->
+            <div class="question" id="q1">
+                <h3>Vraag 1: Wat voor soort verhaal is dit?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(1, 'a')">A) Non-fictie - een waar gebeurd verhaal</button>
+                    <button class="answer-btn" onclick="checkAnswer(1, 'b')">B) Fictie - volledig verzonnen zonder realistische elementen</button>
+                    <button class="answer-btn" onclick="checkAnswer(1, 'c')">C) Realistische fictie - verzonnen verhaal in een herkenbare, echte omgeving</button>
+                    <button class="answer-btn" onclick="checkAnswer(1, 'd')">D) Een documentaire</button>
+                </div>
+                <div class="feedback" id="feedback1"></div>
+            </div>
+
+            <!-- Vraag 2 -->
+            <div class="question" id="q2">
+                <h3>Vraag 2: Wie is het hoofdpersonage in dit verhaal?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(2, 'a')">A) Wesley (de Wolf)</button>
+                    <button class="answer-btn" onclick="checkAnswer(2, 'b')">B) Rosa (Roodkapje)</button>
+                    <button class="answer-btn" onclick="checkAnswer(2, 'c')">C) Oma</button>
+                    <button class="answer-btn" onclick="checkAnswer(2, 'd')">D) De politie</button>
+                </div>
+                <div class="feedback" id="feedback2"></div>
+            </div>
+
+            <!-- Vraag 3 -->
+            <div class="question" id="q3">
+                <h3>Vraag 3: Wie zijn de bijpersonages?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(3, 'a')">A) Alleen Wesley (de Wolf)</button>
+                    <button class="answer-btn" onclick="checkAnswer(3, 'b')">B) Wesley (de Wolf), oma, Rosa's moeder en de politie/buurman</button>
+                    <button class="answer-btn" onclick="checkAnswer(3, 'c')">C) Alleen oma</button>
+                    <button class="answer-btn" onclick="checkAnswer(3, 'd')">D) Er zijn geen bijpersonages</button>
+                </div>
+                <div class="feedback" id="feedback3"></div>
+            </div>
+
+            <!-- Vraag 4 -->
+            <div class="question" id="q4">
+                <h3>Vraag 4: In welke tijd speelt dit verhaal zich af?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(4, 'a')">A) In de middeleeuwen</button>
+                    <button class="answer-btn" onclick="checkAnswer(4, 'b')">B) In de jaren '80</button>
+                    <button class="answer-btn" onclick="checkAnswer(4, 'c')">C) In het heden (moderne tijd) - te zien aan smartphones, scooters, en moderne locaties</button>
+                    <button class="answer-btn" onclick="checkAnswer(4, 'd')">D) In de toekomst</button>
+                </div>
+                <div class="feedback" id="feedback4"></div>
+            </div>
+
+            <!-- Vraag 5 -->
+            <div class="question" id="q5">
+                <h3>Vraag 5: Wat is de moraal (les) van dit verhaal?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(5, 'a')">A) Je moet altijd de kortste route nemen</button>
+                    <button class="answer-btn" onclick="checkAnswer(5, 'b')">B) Vertrouw vreemden die te veel vragen stellen niet zomaar, en durf hulp te vragen</button>
+                    <button class="answer-btn" onclick="checkAnswer(5, 'c')">C) Oma's wonen altijd in Scheveningen</button>
+                    <button class="answer-btn" onclick="checkAnswer(5, 'd')">D) Scooters zijn gevaarlijk</button>
+                </div>
+                <div class="feedback" id="feedback5"></div>
+            </div>
+
+            <!-- Uitleg over perspectief -->
+            <div class="question" id="perspectief-uitleg" style="background: rgba(52, 152, 219, 0.2); border: 2px solid #3498db;">
+                <h3>📖 Wat is perspectief?</h3>
+                <div style="line-height: 1.9; margin-bottom: 15px;">
+                    <p><strong>Perspectief</strong> betekent: vanuit wiens ogen wordt het verhaal verteld? Er zijn drie soorten:</p>
+                    <ul style="margin: 15px 0; padding-left: 25px;">
+                        <li><strong>Ik-perspectief:</strong> De hoofdpersoon vertelt zelf het verhaal. Je leest zinnen als: <em>"Ik pakte mijn fiets en reed weg."</em></li>
+                        <li style="margin-top: 10px;"><strong>Hij/zij-perspectief:</strong> Een verteller buiten het verhaal beschrijft wat de hoofdpersoon doet en denkt. Je leest zinnen als: <em>"Rosa pakte haar fiets en reed weg. Ze voelde zich ongemakkelijk."</em></li>
+                        <li style="margin-top: 10px;"><strong>Wisselend perspectief:</strong> Het verhaal wisselt tussen verschillende personages. Soms volg je de ene persoon, soms de andere.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Vraag 6: Perspectief -->
+            <div class="question" id="q6">
+                <h3>Vraag 6: Vanuit welk perspectief is dit verhaal geschreven?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(6, 'a')">A) Ik-perspectief - Rosa vertelt zelf het verhaal</button>
+                    <button class="answer-btn" onclick="checkAnswer(6, 'b')">B) Hij/zij-perspectief - Een verteller beschrijft wat Rosa doet en denkt</button>
+                    <button class="answer-btn" onclick="checkAnswer(6, 'c')">C) Wisselend perspectief - We volgen afwisselend Rosa, Wesley en oma</button>
+                    <button class="answer-btn" onclick="checkAnswer(6, 'd')">D) Het verhaal heeft geen perspectief</button>
+                </div>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+
+            <div class="score-display hidden" id="scoreDisplay">
+                <!-- Score wordt hier getoond -->
+            </div>
+
+            <button class="restart-btn hidden" id="restartBtn" onclick="restartStory()">🔄 Verhaal opnieuw lezen</button>
+        </div>
+
+        <footer>
+            <p>📖 Een modern sprookje gebaseerd op het klassieke verhaal van Roodkapje</p>
+            <p>Gemaakt voor educatieve doeleinden</p>
+        </footer>
+    </div>
+
+    <script>
+        let storyPath = {};
+        let currentPart = 1;
+        let score = 0;
+        let answeredQuestions = [];
+
+        function updateProgress(part) {
+            const progress = (part / 8) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+        }
+
+        function goToPart(partNum, choice) {
+            storyPath[currentPart] = choice;
+            
+            // Hide current part
+            document.getElementById('part' + currentPart).classList.add('hidden');
+            
+            // Show and populate next part
+            currentPart = partNum;
+            populatePart(partNum);
+            document.getElementById('part' + partNum).classList.remove('hidden');
+            
+            updateProgress(partNum);
+            
+            // Scroll to top of new section
+            document.getElementById('part' + partNum).scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function populatePart(partNum) {
+            switch(partNum) {
+                case 2:
+                    populatePart2();
+                    break;
+                case 4:
+                    populatePart4();
+                    break;
+                case 5:
+                    populatePart5();
+                    break;
+                case 6:
+                    populatePart6();
+                    break;
+                case 7:
+                    populatePart7();
+                    break;
+            }
+        }
+
+        function populatePart2() {
+            const textDiv = document.getElementById('part2text');
+            const choicesDiv = document.getElementById('part2choices');
+            
+            if (storyPath[1] === 'gelijk') {
+                textDiv.innerHTML = `
+                    <p>Rosa pakte meteen haar fiets en de tas met boodschappen. Ze stuurde haar vriendinnen een berichtje:</p>
+                    
+                    <div class="character-speech">
+                        <div class="character-name">📱 Rosa naar de groepsapp:</div>
+                        "Sorry meiden, oma is ziek. Moet even langs. Zie jullie morgen! 💕"
+                    </div>
+                    
+                    <p>Ze fietste door de Schilderswijk, langs het Centraal Station met zijn moderne glazen overkapping, richting Scheveningen. De stad was druk met mensen die van hun werk kwamen. Bij het Binnenhof zag ze toeristen foto's maken van de historische gebouwen.</p>
+                    
+                    <p>Welke route kies je naar Scheveningen?</p>
+                `;
+            } else {
+                textDiv.innerHTML = `
+                    <p>Rosa appte terug dat ze eerst nog even langs de stad ging. Ze hing een uurtje rond met haar vriendinnen bij de Grote Markt, waar ze frietjes haalden.</p>
+                    
+                    <div class="character-speech">
+                        <div class="character-name">📱 Mama:</div>
+                        "Rosa, ben je al onderweg? Oma vroeg net waar je bleef..."
+                    </div>
+                    
+                    <p>Met een schuldgevoel nam Rosa afscheid van haar vriendinnen en sprong op haar fiets. Het werd al donkerder. Ze moest nu snel zijn.</p>
+                    
+                    <p>Welke route kies je naar Scheveningen?</p>
+                `;
+            }
+            
+            choicesDiv.innerHTML = `
+                <button class="choice-btn" onclick="goToPart(3, 'bos')">
+                    🌳 Door het Haagse Bos - rustig en groen
+                </button>
+                <button class="choice-btn" onclick="goToPart(3, 'strand')">
+                    🏖️ Via de Boulevard - drukker maar gezelliger
+                </button>
+            `;
+        }
+
+        function populatePart4() {
+            const textDiv = document.getElementById('part4text');
+            const choicesDiv = document.getElementById('part4choices');
+            const locationTag = document.getElementById('part4location');
+            
+            if (storyPath[3] === 'vertrouw') {
+                locationTag.textContent = '📍 Scheveningseweg';
+                textDiv.innerHTML = `
+                    <p>Rosa volgde de tip van Wesley en nam de Scheveningseweg. Wat ze niet wist, was dat Wesley al snel gas gaf op zijn scooter en een andere route nam - rechtstreeks naar oma's adres, dat hij had opgezocht via sociale media.</p>
+                    
+                    <p>Toen Rosa bij het appartementencomplex aankwam, was de voordeur beneden al open. Vreemd, dacht ze, normaal moet je aanbellen...</p>
+                    
+                    <div class="character-speech wolf">
+                        <div class="character-name">🐺 Buurman van oma (bezorgd):</div>
+                        "Hé, ben jij de kleindochter? Er ging net een jongen naar boven. Ik dacht dat het familie was, maar hij keek een beetje... verdacht."
+                    </div>
+                `;
+                choicesDiv.innerHTML = `
+                    <button class="choice-btn" onclick="goToPart(5, 'snel')">
+                        🏃‍♀️ Snel naar boven rennen!
+                    </button>
+                    <button class="choice-btn" onclick="goToPart(5, 'politie')">
+                        📞 Eerst 112 bellen
+                    </button>
+                `;
+            } else if (storyPath[3] === 'wantrouw') {
+                locationTag.textContent = '📍 Strandweg';
+                textDiv.innerHTML = `
+                    <p>Rosa negeerde Wesley's advies en fietste haar eigen route via de Strandweg. Het was drukker, maar ze voelde zich veiliger tussen de mensen.</p>
+                    
+                    <p>Onderweg stuurde ze een berichtje naar haar moeder:</p>
+                    
+                    <div class="character-speech">
+                        <div class="character-name">📱 Rosa:</div>
+                        "Mam, ik kwam net Wesley tegen, je weet wel, die ze 'de Wolf' noemen. Hij vroeg waar ik naartoe ging. Voelde een beetje raar."
+                    </div>
+                    
+                    <div class="character-speech grandma">
+                        <div class="character-name">📱 Mama:</div>
+                        "Goed dat je het zegt! Ik bel even oma om te waarschuwen. Doe de deur alleen open als jij het bent, niet voor vreemden!"
+                    </div>
+                    
+                    <p>Bij oma's appartement aangekomen zag Rosa een bekende scooter geparkeerd staan...</p>
+                `;
+                choicesDiv.innerHTML = `
+                    <button class="choice-btn" onclick="goToPart(5, 'voorzichtig')">
+                        🤫 Voorzichtig naar boven, opletten
+                    </button>
+                    <button class="choice-btn" onclick="goToPart(5, 'buurman')">
+                        🚪 Eerst bij de buurman aanbellen
+                    </button>
+                `;
+            } else { // bel
+                locationTag.textContent = '📍 Haagse Bos';
+                textDiv.innerHTML = `
+                    <p>Rosa belde meteen haar moeder terwijl Wesley wegreed op zijn scooter.</p>
+                    
+                    <div class="character-speech">
+                        <div class="character-name">📱 Mama (bezorgd):</div>
+                        "Wesley? Die jongen heeft een slechte reputatie. Ik bel nu meteen oma en de wijkagent. Ga jij maar gewoon naar oma, maar wees voorzichtig. Als er iets raars is, ga dan NIET naar binnen!"
+                    </div>
+                    
+                    <p>Rosa fietste door, nu extra alert. Bij oma's appartement zag ze geen scooter, maar wel stond de voordeur van het complex op een kier...</p>
+                    
+                    <div class="character-speech grandma">
+                        <div class="character-name">📱 Wijkagent (via mama):</div>
+                        "We sturen iemand langs. Wacht even beneden tot wij er zijn."
+                    </div>
+                `;
+                choicesDiv.innerHTML = `
+                    <button class="choice-btn" onclick="goToPart(5, 'wacht')">
+                        ⏳ Wachten op de politie
+                    </button>
+                    <button class="choice-btn" onclick="goToPart(5, 'toch')">
+                        😰 Toch naar boven, oma kan in gevaar zijn!
+                    </button>
+                `;
+            }
+        }
+
+        function populatePart5() {
+            const textDiv = document.getElementById('part5text');
+            
+            let content = `<p>Rosa kwam bij oma's appartement op de derde verdieping. De deur stond op een kier.</p>`;
+            
+            if (storyPath[4] === 'wacht' || storyPath[4] === 'politie') {
+                content += `
+                    <p>Ze wachtte gespannen in de hal toen er twee politieagenten arriveerden. Samen gingen ze naar boven.</p>
+                    
+                    <div class="character-speech">
+                        <div class="character-name">👮 Agent:</div>
+                        "Blijf achter ons. Als er iets aan de hand is, zorgen wij ervoor."
+                    </div>
+                `;
+            }
+            
+            content += `
+                <p>In de woonkamer zat oma in haar stoel, maar er was iets vreemds. Op de bank zat Wesley, die net door oma's spullen aan het zoeken was.</p>
+                
+                <div class="character-speech grandma">
+                    <div class="character-name">👵 Oma (met trillende stem):</div>
+                    "Rosa! Deze jongen zei dat hij een vriend van je was... maar hij gedraagt zich zo vreemd. Hij vroeg waar ik mijn pinpas bewaarde..."
+                </div>
+            `;
+            
+            textDiv.innerHTML = content;
+        }
+
+        function populatePart6() {
+            const textDiv = document.getElementById('part6text');
+            
+            let content = `
+                <p>Rosa's hart bonkte in haar keel. Ze keek naar Wesley, die nu opstond van de bank.</p>
+                
+                <div class="character-speech wolf">
+                    <div class="character-name">🐺 Wesley (de Wolf):</div>
+                    "Hé, rustig maar. Ik wilde alleen even... op bezoek komen. Toch, oma?"
+                </div>
+                
+                <p>Rosa zag dat oma bang was. Dit was niet oké.</p>
+            `;
+            
+            if (storyPath[4] === 'wacht' || storyPath[4] === 'politie' || storyPath[4] === 'buurman') {
+                content += `
+                    <div class="character-speech">
+                        <div class="character-name">👮 Politie:</div>
+                        "Meneer, handen waar we ze kunnen zien. U bent hier niet welkom en we hebben een melding van verdacht gedrag."
+                    </div>
+                    
+                    <p>Wesley probeerde nog weg te komen via het balkon, maar de agenten waren sneller. Hij werd meegenomen naar het bureau voor verhoor.</p>
+                `;
+            } else {
+                content += `
+                    <div class="character-speech">
+                        <div class="character-name">🧒 Rosa (moedig):</div>
+                        "Wesley, ga weg. Nu. Ik heb de politie al gebeld en ze zijn onderweg."
+                    </div>
+                    
+                    <p>Het was een bluf, maar het werkte. Wesley's ogen werden groot en hij rende naar de deur. Rosa deed snel de deur op slot en belde 112.</p>
+                    
+                    <p>Twintig minuten later werd Wesley opgepakt bij het Kurhaus - hij was zijn scooter vergeten bij oma's flat.</p>
+                `;
+            }
+            
+            textDiv.innerHTML = content;
+        }
+
+        function populatePart7() {
+            const textDiv = document.getElementById('part7text');
+            
+            textDiv.innerHTML = `
+                <div class="character-speech grandma">
+                    <div class="character-name">👵 Oma (opgelucht):</div>
+                    "Lieve Rosa, wat ben ik blij dat je kwam. Die jongen was zo gladjes, hij zei dat hij je kende. Ik ben te goedgelovig geweest."
+                </div>
+                
+                <p>Rosa omhelsde haar oma stevig en gaf haar de tas met soep en stroopwafels.</p>
+                
+                <div class="character-speech">
+                    <div class="character-name">🧒 Rosa:</div>
+                    "Oma, je moet voorzichtiger zijn met wie je binnenlaat. En misschien moeten we een code afspreken - zodat je weet dat ik het echt ben."
+                </div>
+                
+                <p>Die avond aten Rosa en oma samen kippensoep terwijl de zon onderging boven de Noordzee. Rosa's moeder kwam later ook langs, en ze bespraken hoe belangrijk het is om op je gevoel te vertrouwen.</p>
+                
+                <div class="character-speech grandma">
+                    <div class="character-name">👵 Oma (wijs):</div>
+                    "Weet je, vroeger vertelden we verhalen over wolven in het bos. Maar de echte wolven van tegenwoordig rijden op scooters en lijken heel vriendelijk. De les blijft hetzelfde: wees voorzichtig met vreemden die te veel willen weten."
+                </div>
+                
+                <p><strong>EINDE</strong></p>
+                
+                <p style="margin-top: 20px; padding: 15px; background: rgba(241, 196, 15, 0.2); border-radius: 10px;">
+                    🌟 <em>De moraal van dit verhaal: Vertrouw niet zomaar iedereen die vriendelijk lijkt. Luister naar je gevoel, en durf hulp te vragen als iets niet klopt. En vergeet niet: echte helden zorgen voor hun oma's!</em>
+                </p>
+            `;
+        }
+
+        function showQuiz() {
+            document.getElementById('part7').classList.add('hidden');
+            document.getElementById('quizSection').classList.remove('hidden');
+            document.getElementById('quizSection').scrollIntoView({ behavior: 'smooth' });
+            updateProgress(8);
+        }
+
+        function checkAnswer(questionNum, answer) {
+            if (answeredQuestions.includes(questionNum)) return;
+            
+            answeredQuestions.push(questionNum);
+            
+            const correctAnswers = {
+                1: 'c', // Realistische fictie
+                2: 'b', // Rosa (Roodkapje)
+                3: 'b', // Wesley, oma, mama, politie
+                4: 'c', // Moderne tijd
+                5: 'b', // Vertrouw niet zomaar vreemden
+                6: 'b'  // Hij/zij-perspectief
+            };
+            
+            const explanations = {
+                1: 'Dit is <strong>realistische fictie</strong>: het verhaal is verzonnen (fictie), maar speelt zich af in een echte stad (Den Haag) met herkenbare, realistische situaties zoals smartphone-gebruik, fietsen, en moderne criminaliteit.',
+                2: '<strong>Rosa (Roodkapje)</strong> is het hoofdpersonage. Het verhaal wordt vanuit haar perspectief verteld en zij maakt de belangrijkste keuzes.',
+                3: 'De <strong>bijpersonages</strong> zijn: Wesley (de Wolf) als antagonist, oma als het slachtoffer dat beschermd moet worden, Rosa\'s moeder die helpt, en de politie/buurman die assisteren.',
+                4: 'Het verhaal speelt zich af in de <strong>moderne tijd (het heden)</strong>. Dit zie je aan: smartphones en apps, scooters, moderne locaties zoals het gerenoveerde Centraal Station, en hedendaagse sociale problemen.',
+                5: 'De moraal is: <strong>wees voorzichtig met vreemden</strong> die te nieuwsgierig zijn, vertrouw op je gevoel, en durf om hulp te vragen. Dit is dezelfde les als het originele sprookje, maar in een moderne context.',
+                6: 'Het verhaal is geschreven vanuit het <strong>hij/zij-perspectief</strong>. Je leest zinnen als "Rosa pakte haar fiets", "Ze voelde zich ongemakkelijk" en "Rosa aarzelde". Een verteller buiten het verhaal beschrijft wat Rosa doet, denkt en voelt. Het is GEEN ik-perspectief, want dan zou er staan: "Ik pakte mijn fiets".'
+            };
+            
+            const isCorrect = answer === correctAnswers[questionNum];
+            const feedback = document.getElementById('feedback' + questionNum);
+            
+            // Disable all buttons for this question
+            const buttons = document.querySelectorAll('#q' + questionNum + ' .answer-btn');
+            buttons.forEach(btn => {
+                btn.disabled = true;
+                if (btn.textContent.startsWith(answer.toUpperCase() + ')')) {
+                    btn.classList.add(isCorrect ? 'correct' : 'incorrect');
+                }
+                if (btn.textContent.startsWith(correctAnswers[questionNum].toUpperCase() + ')')) {
+                    btn.classList.add('correct');
+                }
+            });
+            
+            if (isCorrect) {
+                score++;
+                feedback.className = 'feedback show correct';
+                feedback.innerHTML = '✅ Goed zo! ' + explanations[questionNum];
+            } else {
+                feedback.className = 'feedback show incorrect';
+                feedback.innerHTML = '❌ Helaas! ' + explanations[questionNum];
+            }
+            
+            // Check if all questions answered
+            if (answeredQuestions.length === 6) {
+                showFinalScore();
+            }
+        }
+
+        function showFinalScore() {
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const restartBtn = document.getElementById('restartBtn');
+            
+            let message = '';
+            let emoji = '';
+            
+            if (score === 6) {
+                emoji = '🏆';
+                message = 'Perfect! Je hebt alle vragen goed beantwoord!';
+            } else if (score >= 5) {
+                emoji = '🌟';
+                message = 'Uitstekend! Je hebt het verhaal goed begrepen!';
+            } else if (score >= 4) {
+                emoji = '👍';
+                message = 'Goed gedaan! Je hebt de meeste vragen goed.';
+            } else {
+                emoji = '📚';
+                message = 'Probeer het verhaal nog eens te lezen voor een beter begrip!';
+            }
+            
+            scoreDisplay.innerHTML = `
+                <span class="emoji">${emoji}</span>
+                Je score: ${score} van de 6
+                <br><span style="font-size: 0.8em; margin-top: 10px; display: block;">${message}</span>
+            `;
+            
+            scoreDisplay.classList.remove('hidden');
+            restartBtn.classList.remove('hidden');
+        }
+
+        function restartStory() {
+            // Reset everything
+            storyPath = {};
+            currentPart = 1;
+            score = 0;
+            answeredQuestions = [];
+            
+            // Hide all parts
+            for (let i = 1; i <= 7; i++) {
+                document.getElementById('part' + i).classList.add('hidden');
+            }
+            document.getElementById('quizSection').classList.add('hidden');
+            
+            // Reset quiz
+            for (let i = 1; i <= 6; i++) {
+                const buttons = document.querySelectorAll('#q' + i + ' .answer-btn');
+                buttons.forEach(btn => {
+                    btn.disabled = false;
+                    btn.classList.remove('correct', 'incorrect');
+                });
+                document.getElementById('feedback' + i).className = 'feedback';
+            }
+            document.getElementById('scoreDisplay').classList.add('hidden');
+            document.getElementById('restartBtn').classList.add('hidden');
+            
+            // Show first part
+            document.getElementById('part1').classList.remove('hidden');
+            updateProgress(1);
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize
+        updateProgress(1);
+    </script>
+</body>
+</html>
