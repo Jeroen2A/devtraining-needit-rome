@@ -495,6 +495,31 @@
                 <div class="feedback" id="feedback5"></div>
             </div>
 
+            <!-- Uitleg over perspectief -->
+            <div class="question" id="perspectief-uitleg" style="background: rgba(52, 152, 219, 0.2); border: 2px solid #3498db;">
+                <h3>📖 Wat is perspectief?</h3>
+                <div style="line-height: 1.9; margin-bottom: 15px;">
+                    <p><strong>Perspectief</strong> betekent: vanuit wiens ogen wordt het verhaal verteld? Er zijn drie soorten:</p>
+                    <ul style="margin: 15px 0; padding-left: 25px;">
+                        <li><strong>Ik-perspectief:</strong> De hoofdpersoon vertelt zelf het verhaal. Je leest zinnen als: <em>"Ik pakte mijn fiets en reed weg."</em></li>
+                        <li style="margin-top: 10px;"><strong>Hij/zij-perspectief:</strong> Een verteller buiten het verhaal beschrijft wat de hoofdpersoon doet en denkt. Je leest zinnen als: <em>"Rosa pakte haar fiets en reed weg. Ze voelde zich ongemakkelijk."</em></li>
+                        <li style="margin-top: 10px;"><strong>Wisselend perspectief:</strong> Het verhaal wisselt tussen verschillende personages. Soms volg je de ene persoon, soms de andere.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Vraag 6: Perspectief -->
+            <div class="question" id="q6">
+                <h3>Vraag 6: Vanuit welk perspectief is dit verhaal geschreven?</h3>
+                <div class="answer-options">
+                    <button class="answer-btn" onclick="checkAnswer(6, 'a')">A) Ik-perspectief - Rosa vertelt zelf het verhaal</button>
+                    <button class="answer-btn" onclick="checkAnswer(6, 'b')">B) Hij/zij-perspectief - Een verteller beschrijft wat Rosa doet en denkt</button>
+                    <button class="answer-btn" onclick="checkAnswer(6, 'c')">C) Wisselend perspectief - We volgen afwisselend Rosa, Wesley en oma</button>
+                    <button class="answer-btn" onclick="checkAnswer(6, 'd')">D) Het verhaal heeft geen perspectief</button>
+                </div>
+                <div class="feedback" id="feedback6"></div>
+            </div>
+
             <div class="score-display hidden" id="scoreDisplay">
                 <!-- Score wordt hier getoond -->
             </div>
@@ -793,7 +818,8 @@
                 2: 'b', // Rosa (Roodkapje)
                 3: 'b', // Wesley, oma, mama, politie
                 4: 'c', // Moderne tijd
-                5: 'b'  // Vertrouw niet zomaar vreemden
+                5: 'b', // Vertrouw niet zomaar vreemden
+                6: 'b'  // Hij/zij-perspectief
             };
             
             const explanations = {
@@ -801,7 +827,8 @@
                 2: '<strong>Rosa (Roodkapje)</strong> is het hoofdpersonage. Het verhaal wordt vanuit haar perspectief verteld en zij maakt de belangrijkste keuzes.',
                 3: 'De <strong>bijpersonages</strong> zijn: Wesley (de Wolf) als antagonist, oma als het slachtoffer dat beschermd moet worden, Rosa\'s moeder die helpt, en de politie/buurman die assisteren.',
                 4: 'Het verhaal speelt zich af in de <strong>moderne tijd (het heden)</strong>. Dit zie je aan: smartphones en apps, scooters, moderne locaties zoals het gerenoveerde Centraal Station, en hedendaagse sociale problemen.',
-                5: 'De moraal is: <strong>wees voorzichtig met vreemden</strong> die te nieuwsgierig zijn, vertrouw op je gevoel, en durf om hulp te vragen. Dit is dezelfde les als het originele sprookje, maar in een moderne context.'
+                5: 'De moraal is: <strong>wees voorzichtig met vreemden</strong> die te nieuwsgierig zijn, vertrouw op je gevoel, en durf om hulp te vragen. Dit is dezelfde les als het originele sprookje, maar in een moderne context.',
+                6: 'Het verhaal is geschreven vanuit het <strong>hij/zij-perspectief</strong>. Je leest zinnen als "Rosa pakte haar fiets", "Ze voelde zich ongemakkelijk" en "Rosa aarzelde". Een verteller buiten het verhaal beschrijft wat Rosa doet, denkt en voelt. Het is GEEN ik-perspectief, want dan zou er staan: "Ik pakte mijn fiets".'
             };
             
             const isCorrect = answer === correctAnswers[questionNum];
@@ -829,7 +856,7 @@
             }
             
             // Check if all questions answered
-            if (answeredQuestions.length === 5) {
+            if (answeredQuestions.length === 6) {
                 showFinalScore();
             }
         }
@@ -841,13 +868,13 @@
             let message = '';
             let emoji = '';
             
-            if (score === 5) {
+            if (score === 6) {
                 emoji = '🏆';
                 message = 'Perfect! Je hebt alle vragen goed beantwoord!';
-            } else if (score >= 4) {
+            } else if (score >= 5) {
                 emoji = '🌟';
                 message = 'Uitstekend! Je hebt het verhaal goed begrepen!';
-            } else if (score >= 3) {
+            } else if (score >= 4) {
                 emoji = '👍';
                 message = 'Goed gedaan! Je hebt de meeste vragen goed.';
             } else {
@@ -857,7 +884,7 @@
             
             scoreDisplay.innerHTML = `
                 <span class="emoji">${emoji}</span>
-                Je score: ${score} van de 5
+                Je score: ${score} van de 6
                 <br><span style="font-size: 0.8em; margin-top: 10px; display: block;">${message}</span>
             `;
             
@@ -879,7 +906,7 @@
             document.getElementById('quizSection').classList.add('hidden');
             
             // Reset quiz
-            for (let i = 1; i <= 5; i++) {
+            for (let i = 1; i <= 6; i++) {
                 const buttons = document.querySelectorAll('#q' + i + ' .answer-btn');
                 buttons.forEach(btn => {
                     btn.disabled = false;
