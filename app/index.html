@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genre-Galaxy | Interactief Verhaal</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero">
+    <div>
+      <p class="eyebrow">HyperBieb 2125</p>
+      <h1>Genre-Galaxy</h1>
+      <p class="lead">Kies jouw route door fictie, non-fictie en alles daartussen. Los opdrachten op om verder te reizen en verzamel vragen voor je nabespreking.</p>
+      <div class="badge-row">
+        <span class="badge fantasy">Fantasy</span>
+        <span class="badge scifi">Sciencefiction</span>
+        <span class="badge romance">Romantiek</span>
+        <span class="badge historic">Historisch</span>
+        <span class="badge horror">Horror</span>
+        <span class="badge sport">Sportfilm</span>
+        <span class="badge western">Western</span>
+      </div>
+    </div>
+    <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Hypermoderne bibliotheek" />
+  </header>
+
+  <main id="app">
+    <section class="story-card">
+      <div class="story-meta">
+        <p id="nodeGenre" class="badge neutral">Start</p>
+        <p id="nodeEra" class="meta-line">Periode: heden</p>
+        <p id="nodeTheme" class="meta-line">Thema: Ontdekken welke verhalen bij jou passen</p>
+      </div>
+      <div class="story-content">
+        <h2 id="nodeTitle"></h2>
+        <p id="nodeBody" class="body"></p>
+        <ul id="nodeHighlights" class="highlight-list"></ul>
+      </div>
+      <figure class="story-image">
+        <img id="nodeImage" src="" alt="Scènebeeld" />
+        <figcaption id="nodeCaption"></figcaption>
+      </figure>
+    </section>
+
+    <section id="taskSection" class="task" hidden>
+      <p class="task-label">Opdracht</p>
+      <h3 id="taskPrompt"></h3>
+      <div id="taskOptions" class="task-options"></div>
+      <p id="taskFeedback" class="task-feedback"></p>
+    </section>
+
+    <section>
+      <h3>Maak je keuze</h3>
+      <div id="choiceButtons" class="choice-grid"></div>
+      <p id="choiceHint" class="hint"></p>
+    </section>
+
+    <section id="finalSection" class="final" hidden>
+      <h3>Reflectie op jouw route</h3>
+      <p>Deze vragen sluiten aan bij de scènes die jij hebt gezien. Gebruik ze voor een nabespreking of portfolio.</p>
+      <div id="reflectionList" class="reflection-list"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ontworpen voor lesgebruik · benadrukt genres, fictie vs non-fictie, hoofd- en bijfiguren, tijdsprongen en thema's.</p>
+  </footer>
+
+  <script src="main.js"></script>
+</body>
+</html>
