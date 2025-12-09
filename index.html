@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Roodkapje 2025 Tekstadventure</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header>
+      <h1>Roodkapje 2025</h1>
+      <p>Haagse tekstadventure in klassieke Zork-stijl</p>
+    </header>
+
+    <main>
+      <section class="info">
+        <h2>Uitleg</h2>
+        <p>
+          Je bent Roodkapje in Den Haag, 2025. Leid je slimme mand veilig van
+          het Binnenhof naar het strand bij La Cantina. Typ Nederlandse
+          parser-commando&apos;s zoals <em>noord</em>, <em>neem mand</em> of
+          <em>kijk</em> om de wereld te verkennen. De app werkt offline in de
+          browser van een Chromebook.
+        </p>
+        <p>
+          Tip: houd je inventaris bij met <code>inventaris</code> en raadpleeg
+          <code>help</code> voor hints.
+        </p>
+      </section>
+
+      <section class="game-panel">
+        <div id="output" role="log" aria-live="polite"></div>
+
+        <form id="command-form" autocomplete="off">
+          <label for="command-input" class="visually-hidden">Commando</label>
+          <input
+            id="command-input"
+            type="text"
+            placeholder="Typ een commando…"
+            aria-label="Commando invoerveld"
+          />
+          <button type="submit">Voer uit</button>
+        </form>
+
+        <div class="quick-buttons" aria-label="Snelle commando's">
+          <button data-command="kijk">kijk</button>
+          <button data-command="inventaris">inventaris</button>
+          <button data-command="help">help</button>
+          <button data-command="noord">noord</button>
+          <button data-command="zuid">zuid</button>
+          <button data-command="oost">oost</button>
+          <button data-command="west">west</button>
+          <button data-command="wacht">wacht</button>
+          <button data-command="zoek">zoek</button>
+        </div>
+      </section>
+
+      <section class="reference">
+        <h2>Toegestane commando&apos;s</h2>
+        <div class="reference-columns">
+          <div>
+            <h3>Beweging</h3>
+            <p>noord, zuid, oost, west, omhoog, omlaag, ga, naar binnen, naar buiten, klim</p>
+          </div>
+          <div>
+            <h3>Onderzoek &amp; objecten</h3>
+            <p>kijk, l, bekijk, onderzoek, lees, zoek, neem, pak, laat vallen, open, sluit, ontgrendel, vergrendel, eet, drink, draag, trek uit, steek aan, doof, duw, trek, verplaats</p>
+          </div>
+          <div>
+            <h3>Actie &amp; status</h3>
+            <p>val aan, sla, dood, vecht, gooi, inventaris, i, score, bewaar, laad, herstart, stop, wacht, z, help, schreeuw, bid</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>&copy; 2025 Haagse Parserlab – speel offline in SomToday</p>
+    </footer>
+
+    <script src="game.js"></script>
+  </body>
+</html>
