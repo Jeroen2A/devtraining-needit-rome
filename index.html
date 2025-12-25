@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Haagse Hoodie</title>
+
+  <link rel="stylesheet" href="style.css" />
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+
+    main {
+      width: min(1000px, 92vw);
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .cover {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 18px 50px rgba(0,0,0,.35);
+      position: relative;
+    }
+
+    .cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cover .caption {
+      position: absolute;
+      right: 22px;
+      bottom: 18px;
+      max-width: 40ch;
+      font-size: 0.95rem;
+      line-height: 1.25;
+      color: rgba(255,255,255,.9);
+      text-shadow: 0 2px 12px rgba(0,0,0,.6);
+      text-align: left;
+      pointer-events: none;
+    }
+  </style>
+</head>
+
+<body>
+  <main>
+    <div class="cover" aria-label="Voorpagina Haagse Hoodie">
+      <img src="../images/RoodkapjeFront.jpg" alt="Haagse Hoodie - voorpagina">
+
+      <div class="caption">
+        Een sprookje in Den Haag<br>
+        gebaseerd op Roodkapje<br>
+        van de gebroeders Grimm.
+      </div>
+    </div>
+
+    <button type="button" onclick="location.href='Hoofdstuk1.html'">
+      Begin
+    </button>
+  </main>
+</body>
+</html>
